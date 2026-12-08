@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новогодний Адвент 31 День</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="./image/elka.png">
+<meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Адвент">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./image/elka.png">
+</head>
+<body>
+<div class="snow-container" id="snowContainer"></div>
+<div class="main-container">
+<div class="top-bar">
+<div class="timer" id="timer" role="timer" aria-live="off">
+<div>00<span>дней</span></div><div>00<span>часов</span></div><div>00<span>минут</span></div><div>00<span>секунд</span></div>
+</div>
+<div style="font-size:.95rem;color:#94a3b8;">До Нового Года осталось</div>
+</div>
+<div class="progress-section">
+<div class="progress-header"><span>Прогресс Деда Мороза</span><span id="progressText">0 / 31</span></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div><div class="santa-icon" id="santaIcon"><i class="fa-solid fa-sleigh"></i></div></div>
+<div class="progress-header" style="margin-top:30px;"><span>Собрано звезд</span><span id="starText">0 / 31</span></div>
+<div class="progress-track"><div class="progress-fill" id="starFill" style="background:linear-gradient(90deg,#fbbf24,#f59e0b);"></div><div class="star-icon" id="starIcon"><i class="fa-solid fa-star"></i></div></div>
+</div>
+<div class="header"><h1>Новогодний Адвент</h1><p>Открывай дверцы и собирай звезды!</p></div>
+<div class="calendar-grid" id="grid"></div>
+</div>
+<div class="modal-overlay" id="modalOverlay">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<button class="icon-btn rules-btn" id="rulesBtn" aria-label="Правила"><i class="fa-solid fa-question"></i></button>
+<button class="icon-btn close-btn" id="closeModal" aria-label="Закрыть">×</button>
+<h2 id="modalTitle">День</h2>
+<div class="modal-goal" id="modalGoal"></div>
+<div id="gameArea"><div id="gameScale"></div></div>
+<div class="rules-panel" id="rulesPanel">
+<div class="rules-inner" id="rulesInner">
+<div class="rules-title" id="rulesTitle">Правила</div>
+<div class="rules-body" id="rulesBody"></div>
+<button class="btn green" id="rulesBack">Назад к игре</button>
+</div>
+</div>
+</div>
+</div>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/games/balls.js"></script>
+<script src="js/games/bells.js"></script>
+<script src="js/games/cipher.js"></script>
+<script src="js/games/cross.js"></script>
+<script src="js/games/fake.js"></script>
+<script src="js/games/final.js"></script>
+<script src="js/games/flow.js"></script>
+<script src="js/games/garland.js"></script>
+<script src="js/games/hanoi.js"></script>
+<script src="js/games/ice.js"></script>
+<script src="js/games/lights.js"></script>
+<script src="js/games/magic.js"></script>
+<script src="js/games/match.js"></script>
+<script src="js/games/memory.js"></script>
+<script src="js/games/mail.js"></script>
+<script src="js/games/icebridges.js"></script>
+<script src="js/games/factory.js"></script>
+<script src="js/games/merge.js"></script>
+<script src="js/games/mines.js"></script>
+<script src="js/games/nono.js"></script>
+<script src="js/games/paint.js"></script>
+<script src="js/games/picture.js"></script>
+<script src="js/games/pour.js"></script>
+<script src="js/games/route.js"></script>
+<script src="js/games/rush.js"></script>
+<script src="js/games/safe.js"></script>
+<script src="js/games/safe2.js"></script>
+<script src="js/games/slide.js"></script>
+<script src="js/games/sokoban.js"></script>
+<script src="js/games/sudoku.js"></script>
+<script src="js/games/tetris.js"></script>
+<script src="js/games/window.js"></script>
+<script src="js/games/word.js"></script>
+<script src="js/games/words.js"></script>
+<script src="js/registry.js"></script>
+<script src="js/app.js"></script>
+</body>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .catch((err) => console.warn('SW registration failed', err));
+    });
+  }
+</script>
+</html>
