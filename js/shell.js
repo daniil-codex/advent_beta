@@ -94,11 +94,7 @@ function p(v){ return String(v).padStart(2,'0'); }
 box.innerHTML='<div>'+p(d)+'<span>дней</span></div><div>'+p(h)+'<span>часов</span></div><div>'+p(m)+'<span>минут</span></div><div>'+p(s)+'<span>секунд</span></div>';
 }
 function canOpen(d){
-if(overrideDay!==null) return overrideDay===32||d<=overrideDay;
-var n=new Date(),m=n.getMonth();
-if(m===11) return d<=n.getDate();
-if(m===0) return true;
-return false;
+return true;
 }
 function doorLabel(i){
 if(openedDays.indexOf(i)>=0){
