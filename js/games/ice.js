@@ -1,7 +1,7 @@
 function gIce(day,door){
 var N=12;
-var speed=260;
-var snake=[{x:6,y:6}];
+var speed=230;
+var snake=[{x:1,y:6}];
 var dir={x:1,y:0};
 var nextDir={x:1,y:0};
 var food={x:9,y:6};
@@ -97,22 +97,33 @@ else if(e.key==='ArrowDown'){e.preventDefault();changeDir(0,1);}
 else if(e.key==='ArrowLeft'){e.preventDefault();changeDir(-1,0);}
 else if(e.key==='ArrowRight'){e.preventDefault();changeDir(1,0);}
 });
-var sx=0,sy=0;
-bind(cv,'touchstart',function(e){
-sx=e.touches[0].clientX;
-sy=e.touches[0].clientY;
+var sx=0,sy=0,tracking=false;
+bind(cv,'pointerdown',function(e){
+sx=e.clientX;
+sy=e.clientY;
+tracking=true;
+if(cv.setPointerCapture){try{cv.setPointerCapture(e.pointerId);}catch(err){}}
 },{passive:true});
-bind(cv,'touchend',function(e){
-var dx=e.changedTouches[0].clientX-sx;
-var dy=e.changedTouches[0].clientY-sy;
+bind(cv,'pointermove',function(e){
+if(!tracking)return;
+var dx=e.clientX-sx;
+var dy=e.clientY-sy;
 if(Math.abs(dx)<20&&Math.abs(dy)<20)return;
 if(Math.abs(dx)>Math.abs(dy)){
 changeDir(dx>0?1:-1,0);
 }else{
 changeDir(0,dy>0?1:-1);
 }
+sx=e.clientX;
+sy=e.clientY;
+},{passive:true});
+bind(cv,'pointerup',function(){
+tracking=false;
+},{passive:true});
+bind(cv,'pointercancel',function(){
+tracking=false;
 },{passive:true});
 draw();
 timer=gameInterval(move,speed);
-say('Управляй стрелками или свайпами. Собери 10 подарков.');
+say('Води пальцем по экрану, чтобы поворачивать. Собери 10 подарков.');
 }
