@@ -10,7 +10,7 @@ if(nx>=0&&nx<N&&ny>=0&&ny<N){ var k=ny*N+nx; g[k]=!g[k]; }
 }
 shuffle([0,1,2,3,4,5,6,7,8]).slice(0,4).forEach(tg);
 var moves=0,done=false;
-var s=hud([['m','ходы','0','info'],['l','горит','9','warn']]);
+var s=hud([['m','ходы','0','info'],['l','горит','0 / 9','warn']]);
 var b=board();
 var size=fit(3,3,{max:88});
 var gr=mk('div','g-grid');
@@ -23,8 +23,8 @@ c.style.cssText='width:'+size+'px;height:'+size+'px;font-size:'+Math.floor(size*
 bind(c,'click',function(){
 if(done) return;
 tg(i); moves++; s.set('m',moves); render();
-if(g.every(function(v){ return !v; })){
-done=true; say('Погашены!','ok');
+if(g.every(function(v){ return v; })){
+done=true; say('Все огоньки горят!','ok');
 gameTimeout(function(){ finishDay(day,door); },650);
 }
 });
@@ -34,16 +34,10 @@ function render(){
 var l=0;
 cells.forEach(function(c,i){
 c.classList.toggle('on',g[i]);
-c.textContent=g[i]?'💡':'';
+c.innerHTML=g[i]?'<i class="fa-solid fa-lightbulb" style="color:#fbbf24"></i>':'<i class="fa-regular fa-lightbulb" style="opacity:.35"></i>';
 if(g[i]) l++;
 });
-s.set('l',l);
+s.set('l',l+' / 9');
 }
 render(); say('');
 }
-/* 7 — сокобан */
-var SOKO_LEVELS=[
-['#######','#....T#','#.....#','#.PB..#','#.....#','#######'],
-['#######','#T....#','#..B..#','#..P..#','#..B..#','#....T#','#######'],
-['#######','#T...T#','#.....#','#.BPB.#','#..B..#','#..T..#','#######']
-];
