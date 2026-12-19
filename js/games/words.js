@@ -88,7 +88,6 @@ function tap(i){
 if(done) return;
 if(path.length&&path[path.length-1]===i){ path.pop(); paint(); say(''); return; }
 if(path.indexOf(i)>=0) return;
-if(cellColor[i]) return;
 if(path.length&&!neighbor(path[path.length-1],i)){ say('Только соседняя','warn'); return; }
 path.push(i); paint();
 var str=path.map(function(k){ return grid[k]; }).join('');
@@ -100,7 +99,7 @@ if(!hit&&found.indexOf(w)<0&&(w===str||w===rev)) hit=w;
 if(hit){
 var col=WORD_COLORS[found.length%WORD_COLORS.length];
 found.push(hit);
-path.forEach(function(k){ cellColor[k]=col; });
+path.forEach(function(k){ if(!cellColor[k]) cellColor[k]=col; });
 tags[hit].style.background=col.bg;
 tags[hit].style.color=col.fg;
 tags[hit].style.borderColor=col.bg;
@@ -124,14 +123,18 @@ function paint(){
 cells.forEach(function(c,i){
 var k=path.indexOf(i),isLast=k>=0&&k===path.length-1;
 var cc=cellColor[i];
-if(cc){
+if(k>=0){
+c.style.background='#6366f1';
+c.style.color='#fff';
+c.style.borderColor='#818cf8';
+} else if(cc){
 c.style.background=cc.bg;
 c.style.color=cc.fg;
 c.style.borderColor=cc.bg;
 } else {
-c.style.background=k>=0?'#6366f1':'#111827';
-c.style.color=k>=0?'#fff':'#f8fafc';
-c.style.borderColor=k>=0?'#818cf8':'#374151';
+c.style.background='#111827';
+c.style.color='#f8fafc';
+c.style.borderColor='#374151';
 }
 c.style.outline=isLast?'3px solid #fbbf24':'';
 });
@@ -140,4 +143,3 @@ paint(); say('');
 }
 startRound();
 }
-/* 19 — раскраска */
